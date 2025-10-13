@@ -1,0 +1,87 @@
+
+
+body {
+  margin: 10;
+  padding: 10;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #011f3f;
+}
+
+.container {
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.icon-circle {
+  position: relative;
+  margin: 0 auto 30px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #001d3d, #003566);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px #00f2ff;
+}
+
+.rupee-icon {
+  font-size: 64px;
+  color: orange;
+  text-shadow: 0 0 10px orange;
+}
+
+.mini-icons {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.mini-icon {
+  position: absolute;
+  font-size: 24px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,255,255,0.5);
+}
+
+.top-left {
+  top: 10%;
+  left: 10%;
+}
+
+.top-right {
+  top: 10%;
+  right: 10%;
+}
+
+.bottom-left {
+  bottom: 10%;
+  left: 10%;
+}
+
+.bottom-right {
+  bottom: 10%;
+  right: 10%;
+}
+
+.main-title {
+  font-size: 32px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.sub-title {
+  font-size: 24px;
+  color: #ffc300;
+  margin-top: -10px;
+  letter-spacing: 1.5px;
+}
+
+.tagline {
+  font-size: 16px;
+  margin-top: 10px;
+  color: #ccc;
+}
