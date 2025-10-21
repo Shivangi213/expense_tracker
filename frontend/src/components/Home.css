@@ -1,3 +1,154 @@
-body{
-    color: white;
+
+
+.home-container {
+  font-family: "Poppins", sans-serif;
+  background: rgb(1, 1, 70);
+  color: #fff;
+  min-height: 100vh;
+}
+
+
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 10%;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  color: #e3e9ff;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-text button {
+  background-color: #fff;
+  color: #1e3a8a;
+  font-size: 1rem;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.hero-text button:hover {
+  background-color: #e3e9ff;
+  transform: scale(1.05);
+}
+
+.hero-image img {
+  width: 380px;
+  transition: transform 0.3s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+}
+
+
+.features-section {
+  background:rgb(1, 1, 70);
+  color: white;
+  padding: 60px 10%;
+  text-align: center;
+  border-radius: 40px 40px 0 0;
+  margin-top: 50px;
+}
+
+.features-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 35px;
+  color: white;
+}
+
+.features-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.feature-card {
+  background-color: #f9fafc;
+  width: 260px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h3 {
+  color: #2563eb;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.feature-card p {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+
+.about-preview {
+  background: rgb(1, 1, 70);
+  color: #fff;
+  padding: 60px 10%;
+  text-align: center;
+}
+
+.about-preview h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.about-preview p {
+  max-width: 700px;
+  margin: 0 auto 25px;
+  font-size: 1rem;
+  color: #e3e9ff;
+}
+
+.about-preview button {
+  background-color: #fff;
+  color: #1e3a8a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.about-preview button:hover {
+  background-color: #e3e9ff;
+}
+
+
+.footer {
+  background: #0f1f4b;
+  color: #e3e9ff;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9rem;
 }

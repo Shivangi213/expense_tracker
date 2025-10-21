@@ -3,17 +3,71 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import Entry from "./components/Entry";
-import Home from './components/Home';
-import RegisterForm from "./components/RegisterForm"
-
+import SplashScreen from "./components/SplashScreen";
+import {createBrowserRouter, RouterProvider} from 'react-router-dom'
+import Home from "./components/Home.js";
+import Navbar from "./components/Navbar.js"
+import AddExpense from "./pages/AddExpense.js"
+import AboutUs from "./pages/AboutUs.js"
+import RegisterForm from "./components/RegisterForm.js"
+import Loginform from "./components/Loginform.js"
+import AdminDashboard from "./components/AdminDashboard.js";
 
 function App() {
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <><Navbar /><Home/></>
+    },
+    {
+      path: "/dashboard",
+      element: <><Navbar/><AddExpense/></>
+
+    },
+    {
+      path:"/about",
+      element: <><Navbar/><AboutUs/></>
+    },
+    {
+      path:"/register",
+      element: <><Navbar/><RegisterForm/></>
+    },
+    {
+      path:"/login",
+      element:<><Navbar/><Loginform/></>
+    },
+    {
+
+      path:"/admindashboard",
+      element:<><Navbar/><AdminDashboard/></>
+    }
+    
+
+
+
+
+
+
+  ])
   return (
-    <div>
-      <Entry/>
-      <RegisterForm/>
-    </div>
+    <>
+       <RouterProvider router={router}/>
+    </>
+    
+    /*<div>
+      <SplashScreen/>
+      <Navbar/>
+      <Home/>
+      <AddExpense/>
+    </div>*/
+
+    
+
+
+
+
+      
+      
   );
 }
 

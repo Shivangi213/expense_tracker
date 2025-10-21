@@ -1,0 +1,188 @@
+/*.splash-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #1e1e1e;
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.icon-circle {
+  background-color: orange;
+  border-radius: 50%;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.rupee-icon {
+  font-size: 48px;
+  color: white;
+}
+
+.mini-icons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mini-icon {
+  font-size: 24px;
+}
+
+.main-title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.sub-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 16px;
+  font-style: italic;
+}*/
+/* src/components/SplashScreen.css 
+
+.splash-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(-45deg, #ff6b6b, #f7d794, #1dd1a1, #54a0ff);
+  background-size: 400% 400%;
+  animation: gradientBG 6s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.splash-text {
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}*/
+
+/* in your index.css or IntroPage.css */
+/*.fade {
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+.fade.hidden {
+  opacity: 0;
+}*/
+
+/* Background and layout */
+.intro-container {
+  position: relative;
+  height: 100vh;
+  background: radial-gradient(circle at center, #021c39 20%, #011627 80%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Central glowing Rupee symbol */
+.rupee-symbol {
+  font-size: 110px;
+  font-weight: 900;
+  color: #ffb800;
+  text-shadow: 0 0 25px #ffb800, 0 0 50px #ffb800;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating icons */
+.icon {
+  position: absolute;
+  opacity: 0.9;
+}
+
+.card-icon {
+  top: 20%;
+  left: 25%;
+  color: #2ca6ff;
+}
+
+.home-icon {
+  top: 22%;
+  right: 25%;
+  color: #ff6b6b;
+}
+
+.tool-icon {
+  bottom: 25%;
+  left: 25%;
+  color: #c0c0c0;
+}
+
+.file-icon {
+  bottom: 25%;
+  right: 25%;
+  color: #3de0ff;
+}
+
+/* Text below symbol */
+.title {
+  font-size: 45px;
+  font-weight: 800;
+  margin: 5px 0 0 0;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffb800;
+  margin: 5px 0;
+}
+
+.tagline {
+  font-size: 15px;
+  color: #cfd3d9;
+  margin-top: 10px;
+}
+
+/* Background glow */
+.intro-container::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: rgba(255, 184, 0, 0.15);
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+}

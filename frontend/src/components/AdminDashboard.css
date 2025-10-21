@@ -1,0 +1,70 @@
+.admin-dashboard {
+  padding: 40px;
+  background-color: #f4f6f9;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+}
+
+.admin-dashboard h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Make all cards sit in one row (responsive) */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Card design */
+.card {
+  width: 280px;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Hover animation */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Different gradient for each card */
+.card:nth-child(1) {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+.card:nth-child(2) {
+  background: linear-gradient(135deg, #55efc4, #00b894);
+}
+
+.card:nth-child(3) {
+  background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+  color: #2d3436;
+}
+
+/* Text styles */
+.card h2 {
+  margin: 10px 0;
+  font-size: 1.2rem;
+}
+
+.card p {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 5px 0;
+}
+
