@@ -253,7 +253,7 @@ const AddExpense = () => {
 
 export default AddExpense;*/
 
-
+// AddExpense.js
 import React, { useState, useEffect } from "react";
 import {
   PieChart,
@@ -263,7 +263,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import "./AddExpense.css"; // 👈 add this CSS file
+import "./AddExpense.css";
 
 const AddExpense = () => {
   const [income, setIncome] = useState("");
@@ -271,62 +271,130 @@ const AddExpense = () => {
   const [item, setItem] = useState("");
   const [category, setCategory] = useState("");
   const [date, setDate] = useState("");
-  const [expensesList, setExpensesList] = useState([]);
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
+  const token = localStorage.getItem("authToken");
+
+  // Fetch user's transactions on mount
   useEffect(() => {
-    const savedIncome = localStorage.getItem("income");
-    const savedExpenses = localStorage.getItem("expenses");
-    if (savedIncome) setIncome(savedIncome);
-    if (savedExpenses) setExpensesList(JSON.parse(savedExpenses));
-  }, []);
+    const fetchTransactions = async () => {
+      if (!token) return;
+      try {
+        const res = await fetch("http://localhost:5000/api/transactions", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setTransactions(data);
+        } else {
+          setError("Failed to load data");
+        }
+      } catch (err) {
+        setError("Network error");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  useEffect(() => {
-    localStorage.setItem("income", income);
-    localStorage.setItem("expenses", JSON.stringify(expensesList));
-  }, [income, expensesList]);
+    fetchTransactions();
+  }, [token]);
 
-  const handleAddExpense = (e) => {
+  // Separate income and expenses
+  const incomeTransactions = transactions.filter(t => t.type === "income");
+  const expenseTransactions = transactions.filter(t => t.type === "expense");
+
+  const totalIncome = incomeTransactions.reduce((sum, t) => sum + t.amount, 0);
+  const totalExpenses = expenseTransactions.reduce((sum, t) => sum + t.amount, 0);
+  const balance = totalIncome - totalExpenses;
+
+  const handleAddIncome = async (e) => {
+    e.preventDefault();
+    if (!income) {
+      alert("Please enter income amount.");
+      return;
+    }
+    await addTransaction({
+      type: "income",
+      amount: parseFloat(income),
+      description: "Income",
+      category: "Income",
+      date: new Date().toISOString().split("T")[0],
+    });
+    setIncome("");
+  };
+
+  const handleAddExpense = async (e) => {
     e.preventDefault();
     if (!expense || !item || !category || !date) {
       alert("Please fill all fields!");
       return;
     }
-    const newExpense = {
-      id: Date.now(),
-      item,
+    await addTransaction({
+      type: "expense",
+      amount: parseFloat(expense),
+      description: item,
       category,
-      expense: parseFloat(expense),
       date,
-    };
-    setExpensesList([...expensesList, newExpense]);
+    });
     setExpense("");
     setItem("");
     setCategory("");
     setDate("");
   };
 
-  const totalExpenses = expensesList.reduce(
-    (total, exp) => total + exp.expense,
-    0
-  );
-  const balance = income ? income - totalExpenses : 0;
-
-  const handleDelete = (id) => {
-    const updated = expensesList.filter((exp) => exp.id !== id);
-    setExpensesList(updated);
-  };
-
-  const handleReset = () => {
-    if (window.confirm("Are you sure you want to clear all data?")) {
-      setIncome("");
-      setExpensesList([]);
-      localStorage.clear();
+  const addTransaction = async (transactionData) => {
+    try {
+      const res = await fetch("http://localhost:5000/api/transactions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(transactionData),
+      });
+      if (res.ok) {
+        const newTransaction = await res.json();
+        setTransactions((prev) => [...prev, newTransaction]);
+      } else {
+        const err = await res.json();
+        alert(err.message || "Failed to add transaction");
+      }
+    } catch (err) {
+      alert("Network error. Please try again.");
     }
   };
 
-  // Pie Chart Data
-  const categoryTotals = expensesList.reduce((acc, curr) => {
-    acc[curr.category] = (acc[curr.category] || 0) + curr.expense;
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this transaction?")) return;
+    try {
+      const res = await fetch(`http://localhost:5000/api/transactions/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        setTransactions((prev) => prev.filter(t => t._id !== id));
+      } else {
+        alert("Failed to delete");
+      }
+    } catch (err) {
+      alert("Network error");
+    }
+  };
+
+  const handleReset = () => {
+    if (window.confirm("⚠️ This will delete ALL your data permanently. Continue?")) {
+      // Optional: call a backend reset endpoint, or just clear frontend state
+      // For now, we'll just reload after logout
+      localStorage.removeItem("authToken");
+      window.location.href = "/login";
+    }
+  };
+
+  // Pie chart data (expenses only)
+  const categoryTotals = expenseTransactions.reduce((acc, curr) => {
+    acc[curr.category] = (acc[curr.category] || 0) + curr.amount;
     return acc;
   }, {});
 
@@ -337,53 +405,66 @@ const AddExpense = () => {
 
   const COLORS = ["#0088FE", "#00C49F", "#FFBB28", "#FF8042", "#AF19FF"];
 
+  if (loading) return <div className="dashboard-container">Loading...</div>;
+  if (error) return <div className="dashboard-container">Error: {error}</div>;
+
   return (
     <div className="dashboard-container">
       {/* Summary Section */}
       <div className="summary-section">
         <div className="summary-box income-box">
           <h3>💵 Total Income</h3>
-          <input
-            type="number"
-            placeholder="Enter income"
-            value={income}
-            onChange={(e) => setIncome(e.target.value)}
-          />
+          <form onSubmit={handleAddIncome} style={{ display: 'flex', gap: '8px' }}>
+            <input
+              type="number"
+              placeholder="Add income"
+              value={income}
+              onChange={(e) => setIncome(e.target.value)}
+              min="0"
+              step="any"
+            />
+            <button type="submit" style={{ padding: '4px 8px' }}>+</button>
+          </form>
+          <p>₹{totalIncome.toLocaleString("en-IN")}</p>
         </div>
 
         <div className="summary-box expense-box">
           <h3>💸 Total Expenses</h3>
-          <p>₹{totalExpenses}</p>
+          <p>₹{totalExpenses.toLocaleString("en-IN")}</p>
         </div>
 
         <div className="summary-box balance-box">
           <h3>🧾 Balance</h3>
-          <p>₹{balance}</p>
+          <p style={{ color: balance >= 0 ? "green" : "red" }}>
+            ₹{balance.toLocaleString("en-IN")}
+          </p>
         </div>
 
         <div className="chart-box">
-          <ResponsiveContainer width="100%" height={200}>
-            <PieChart>
-              <Pie
-                data={pieData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius={80}
-                label
-              >
-                {pieData.map((entry, index) => (
-                  <Cell
-                    key={`cell-${index}`}
-                    fill={COLORS[index % COLORS.length]}
-                  />
-                ))}
-              </Pie>
-              <Tooltip />
-              <Legend />
-            </PieChart>
-          </ResponsiveContainer>
+          <h4>Expense by Category</h4>
+          {pieData.length > 0 ? (
+            <ResponsiveContainer width="100%" height={200}>
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={70}
+                  label
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+                <Tooltip formatter={(value) => [`₹${value.toLocaleString("en-IN")}`, ""]}/>
+                <Legend />
+              </PieChart>
+            </ResponsiveContainer>
+          ) : (
+            <p>No expense data</p>
+          )}
         </div>
       </div>
 
@@ -391,29 +472,35 @@ const AddExpense = () => {
       <div className="bottom-section">
         {/* Expense History */}
         <div className="expense-history">
-          <h2>📜 Expense History</h2>
-          {expensesList.length === 0 ? (
-            <p>No expenses yet.</p>
+          <h2>📜 Transaction History</h2>
+          {transactions.length === 0 ? (
+            <p>No transactions yet.</p>
           ) : (
             <table>
               <thead>
                 <tr>
-                  <th>Item</th>
+                  <th>Description</th>
                   <th>Category</th>
                   <th>Amount</th>
                   <th>Date</th>
+                  <th>Type</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
-                {expensesList.map((exp) => (
-                  <tr key={exp.id}>
-                    <td>{exp.item}</td>
-                    <td>{exp.category}</td>
-                    <td className="amount">₹{exp.expense}</td>
-                    <td>{exp.date}</td>
+                {[...transactions].reverse().map((t) => (
+                  <tr key={t._id}>
+                    <td>{t.description}</td>
+                    <td>{t.category}</td>
+                    <td className="amount">₹{t.amount.toLocaleString("en-IN")}</td>
+                    <td>{new Date(t.date).toLocaleDateString()}</td>
                     <td>
-                      <button onClick={() => handleDelete(exp.id)}>❌</button>
+                      <span style={{ color: t.type === "income" ? "green" : "red" }}>
+                        {t.type}
+                      </span>
+                    </td>
+                    <td>
+                      <button onClick={() => handleDelete(t._id)}>❌</button>
                     </td>
                   </tr>
                 ))}
@@ -431,16 +518,21 @@ const AddExpense = () => {
               placeholder="Item name"
               value={item}
               onChange={(e) => setItem(e.target.value)}
+              required
             />
             <input
               type="number"
               placeholder="Amount"
               value={expense}
               onChange={(e) => setExpense(e.target.value)}
+              min="0"
+              step="any"
+              required
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
+              required
             >
               <option value="">Select Category</option>
               <option value="Food">Food</option>
@@ -454,12 +546,13 @@ const AddExpense = () => {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
+              required
             />
-            <button type="submit">Add</button>
+            <button type="submit">Add Expense</button>
           </form>
 
           <button className="reset-btn" onClick={handleReset}>
-            Reset All Data
+            Logout & Clear Data
           </button>
         </div>
       </div>
@@ -468,4 +561,3 @@ const AddExpense = () => {
 };
 
 export default AddExpense;
-

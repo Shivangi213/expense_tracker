@@ -10,7 +10,7 @@ import Navbar from "./components/Navbar.js"
 import AddExpense from "./pages/AddExpense.js"
 import AboutUs from "./pages/AboutUs.js"
 import RegisterForm from "./components/RegisterForm.js"
-import Loginform from "./components/Loginform.js"
+import Loginform from "./components/loginform.js"
 import AdminDashboard from "./components/AdminDashboard.js";
 
 function App() {

@@ -19,24 +19,40 @@ function RegisterForm() {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (!formData.username || !formData.email || !formData.password) {
-      setMessage('Please fill in all fields.');
-      return;
-    }
+  if (!formData.username || !formData.email || !formData.password) {
+    setMessage('Please fill in all fields.');
+    return;
+  }
 
-    // Here you would typically send the data to your backend
-    console.log('Registered user:', formData);
-    setMessage('Registration successful!');
-
-    setFormData({
-      username: '',
-      email: '',
-      password: '',
+  try {
+    const response = await fetch('http://localhost:5000/api/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
     });
-  };
+
+    const data = await response.json();
+
+    if (response.ok) {
+      setMessage('Registration successful!');
+      setFormData({ username: '', email: '', password: '' });
+      // Optionally redirect to login after 1.5s
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 1500);
+    } else {
+      setMessage(data.message || 'Registration failed.');
+    }
+  } catch (error) {
+    console.error('Registration error:', error);
+    setMessage('Network error. Please try again.');
+  }
+};
 
   return (
     <div className="register-wrapper">
