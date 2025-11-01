@@ -1,9 +1,13 @@
-import React from 'react'
+import React, {useState} from 'react';
 import {Link} from 'react-router-dom';
 import  './Navbar.css'
 import './image.png'
 
-const Navbar = ({user}) => {
+const Navbar = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  const [showDropdown, setShowDropdown] = useState(false);
+
+
   return (
     <div className='navbar'>
        
@@ -14,7 +18,23 @@ const Navbar = ({user}) => {
         <Link to="/about"><li>About</li></Link>
         <Link to="/login"><li>Login</li></Link>
         <Link to="/register"><li>Register</li></Link>
-        <Link to="/admindashboard"><li>AdminDashboard</li></Link>
+        
+        
+        <div
+            className="dropdown"
+            onMouseEnter={() => setShowDropdown(true)}
+            onMouseLeave={() => setShowDropdown(false)}
+          >
+            <button className="dropbtn">Admin Panel ▾</button>
+
+            {showDropdown && (
+              <div className="dropdown-content">
+                <Link to="/admindashboard">AdminDashboard</Link>
+                <Link to="/report">GenerateReport</Link>
+                <Link to="/logout">Logout</Link>
+              </div>
+            )}
+          </div>
         
        </ul>
        

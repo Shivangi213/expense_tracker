@@ -12,6 +12,8 @@ import AboutUs from "./pages/AboutUs.js"
 import RegisterForm from "./components/RegisterForm.js"
 import Loginform from "./components/loginform.js"
 import AdminDashboard from "./components/AdminDashboard.js";
+import GenerateReport from "./components/GenerateReport.js";
+import Logout from "./components/Logout.js";
 
 function App() {
   const router = createBrowserRouter([
@@ -40,7 +42,15 @@ function App() {
 
       path:"/admindashboard",
       element:<><Navbar/><AdminDashboard/></>
-    }
+    },
+    {
+      path:"/report",
+      element:<><Navbar/><GenerateReport/></>
+    },
+    {
+      path:"/logout",
+      element:<><Navbar/><Logout/></>
+    },
     
 
 
