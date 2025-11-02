@@ -1,201 +1,85 @@
-/*import React, { useState, useEffect } from "react";
-import "./GenerateReport.css";
-
-const GenerateReport = () => {
-  
-  const [income, setIncome] = useState(10000);
-  const [expenses, setExpenses] = useState([
-    { category: "Food", amount: 1200 },
-    { category: "Travel", amount: 2500 },
-    { category: "Shopping", amount: 1800 },
-    { category: "Bills", amount: 1500 },
-    { category: "Entertainment", amount: 800 },
-  ]);
-
-
-
-
-
-
-
-
-
-  const [report, setReport] = useState({
-    totalIncome: 0,
-    totalExpenses: 0,
-    remainingBalance: 0,
-    maxCategory: {},
-    minCategory: {},
-    suggestions: "",
-  });
-
-  useEffect(() => {
-    generateReport();
-  }, [income, expenses]);
-
-  const generateReport = () => {
-    const totalExpenses = expenses.reduce((sum, e) => sum + e.amount, 0);
-    const remainingBalance = income - totalExpenses;
-
-    const maxCategory = expenses.reduce((prev, curr) =>
-      prev.amount > curr.amount ? prev : curr
-    );
-    const minCategory = expenses.reduce((prev, curr) =>
-      prev.amount < curr.amount ? prev : curr
-    );
-
-    let suggestion = "";
-    if (remainingBalance < income * 0.2) {
-      suggestion = "⚠️ Your spending is high. Try to reduce expenses.";
-    } else if (remainingBalance > income * 0.5) {
-      suggestion = "🎉 Great! You're saving more than half your income.";
-    } else {
-      suggestion = "👍 You’re maintaining a balanced budget.";
-    }
-
-    setReport({
-      totalIncome: income,
-      totalExpenses,
-      remainingBalance,
-      maxCategory,
-      minCategory,
-      suggestions: suggestion,
-    });
-  };
-
-  return (
-    <div className="report-container">
-      <h1>📑 Expense Report</h1>
-
-      <div className="summary-cards">
-        <div className="card income">Total Income: ₹{report.totalIncome}</div>
-        <div className="card expenses">Total Expenses: ₹{report.totalExpenses}</div>
-        <div className="card balance">Remaining Balance: ₹{report.remainingBalance}</div>
-      </div>
-
-      <div className="details-box">
-        <h2>Expense Analysis</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Category</th>
-              <th>Amount (₹)</th>
-              <th>% of Income</th>
-            </tr>
-          </thead>
-          <tbody>
-            {expenses.map((item, i) => (
-              <tr key={i}>
-                <td>{item.category}</td>
-                <td>{item.amount}</td>
-                <td>{((item.amount / income) * 100).toFixed(1)}%</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <div className="category-highlights">
-          <p>
-            🟥 <b>Maximum Expense:</b> {report.maxCategory.category} (₹
-            {report.maxCategory.amount})
-          </p>
-          <p>
-            🟩 <b>Minimum Expense:</b> {report.minCategory.category} (₹
-            {report.minCategory.amount})
-          </p>
-        </div>
-      </div>
-
-      <div className="suggestion-box">
-        <h2>💡 Smart Suggestion</h2>
-        <p>{report.suggestions}</p>
-      </div>
-    </div>
-  );
-};
-
-export default GenerateReport;*/
-
+// GenerateReport.js
 import React, { useState, useEffect } from "react";
 import "./GenerateReport.css";
 
 const GenerateReport = () => {
-  const [income, setIncome] = useState(0);
-  const [expenses, setExpenses] = useState([]);
-  const [report, setReport] = useState({
-    totalIncome: 0,
-    totalExpenses: 0,
-    remainingBalance: 0,
-    maxCategory: {},
-    minCategory: {},
-    suggestions: "",
-  });
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // ✅ Load dynamic data (API or localStorage)
+  const token = localStorage.getItem("authToken");
+
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchTransactions = async () => {
+      if (!token) {
+        setError("Not logged in");
+        setLoading(false);
+        return;
+      }
+
       try {
-        // Try fetching from backend API
-        const res = await fetch("http://localhost:5000/models/Expense.js");
+        const res = await fetch("http://localhost:5000/api/transactions", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
         if (res.ok) {
           const data = await res.json();
-          setExpenses(data);
+          setTransactions(data);
         } else {
-          // Fallback to localStorage
-          const storedExpenses = JSON.parse(localStorage.getItem("expenses")) || [];
-          setExpenses(storedExpenses);
+          setError("Failed to load data");
         }
-
-        // Load income (from DB or localStorage)
-        const storedIncome = JSON.parse(localStorage.getItem("totalIncome")) || 0;
-        setIncome(storedIncome);
       } catch (err) {
-        console.error("Error loading data:", err);
-        const storedExpenses = JSON.parse(localStorage.getItem("expenses")) || [];
-        const storedIncome = JSON.parse(localStorage.getItem("totalIncome")) || 0;
-        setExpenses(storedExpenses);
-        setIncome(storedIncome);
+        console.error("Fetch error:", err);
+        setError("Network error");
+      } finally {
+        setLoading(false);
       }
     };
 
-    fetchData();
-  }, []);
+    fetchTransactions();
+  }, [token]);
 
-  // ✅ Generate report when data changes
-  useEffect(() => {
-    if (expenses.length > 0 || income > 0) generateReport();
-  }, [income, expenses]);
+  // Separate income and expenses
+  const incomeTransactions = transactions.filter(t => t.type === "income");
+  const expenseTransactions = transactions.filter(t => t.type === "expense");
 
-  const generateReport = () => {
-    const totalExpenses = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
-    const remainingBalance = income - totalExpenses;
+  const totalIncome = incomeTransactions.reduce((sum, t) => sum + t.amount, 0);
+  const totalExpenses = expenseTransactions.reduce((sum, t) => sum + t.amount, 0);
+  const remainingBalance = totalIncome - totalExpenses;
 
-    const maxCategory = expenses.reduce((prev, curr) =>
-      prev.amount > curr.amount ? prev : curr
-    , { category: "N/A", amount: 0 });
+  // Most & least spent category
+  const categoryTotals = expenseTransactions.reduce((acc, curr) => {
+    acc[curr.category] = (acc[curr.category] || 0) + curr.amount;
+    return acc;
+  }, {});
 
-    const minCategory = expenses.reduce((prev, curr) =>
-      prev.amount < curr.amount ? prev : curr
-    , { category: "N/A", amount: 0 });
+  let maxCategory = { category: "None", amount: 0 };
+  let minCategory = { category: "None", amount: 0 };
 
-    let suggestion = "";
-    if (remainingBalance < income * 0.2) {
+  if (Object.keys(categoryTotals).length > 0) {
+    const categories = Object.entries(categoryTotals);
+    const max = categories.reduce((a, b) => (a[1] > b[1] ? a : b));
+    const min = categories.reduce((a, b) => (a[1] < b[1] ? a : b));
+    maxCategory = { category: max[0], amount: max[1] };
+    minCategory = { category: min[0], amount: min[1] };
+  }
+
+  // Suggestion
+  let suggestion = "No data available.";
+  if (expenseTransactions.length > 0) {
+    if (remainingBalance < totalIncome * 0.2) {
       suggestion = "⚠️ Your spending is high. Try to reduce expenses.";
-    } else if (remainingBalance > income * 0.5) {
+    } else if (remainingBalance > totalIncome * 0.5) {
       suggestion = "🎉 Great! You're saving more than half your income.";
     } else {
       suggestion = "👍 You’re maintaining a balanced budget.";
     }
+  }
 
-    setReport({
-      totalIncome: income,
-      totalExpenses,
-      remainingBalance,
-      maxCategory,
-      minCategory,
-      suggestions: suggestion,
-    });
-  };
+  if (loading) return <div className="report-container">Loading report...</div>;
+  if (error) return <div className="report-container">Error: {error}</div>;
 
   return (
     <div className="report-container">
@@ -203,15 +87,15 @@ const GenerateReport = () => {
 
       {/* Summary Cards */}
       <div className="summary-cards">
-        <div className="card income">Total Income: ₹{report.totalIncome}</div>
-        <div className="card expenses">Total Expenses: ₹{report.totalExpenses}</div>
-        <div className="card balance">Remaining Balance: ₹{report.remainingBalance}</div>
+        <div className="card income">Total Income: ₹{totalIncome.toLocaleString("en-IN")}</div>
+        <div className="card expenses">Total Expenses: ₹{totalExpenses.toLocaleString("en-IN")}</div>
+        <div className="card balance">Remaining Balance: ₹{remainingBalance.toLocaleString("en-IN")}</div>
       </div>
 
       {/* Expense Details */}
       <div className="details-box">
         <h2>Expense Analysis</h2>
-        {expenses.length > 0 ? (
+        {expenseTransactions.length > 0 ? (
           <table>
             <thead>
               <tr>
@@ -221,12 +105,12 @@ const GenerateReport = () => {
               </tr>
             </thead>
             <tbody>
-              {expenses.map((item, i) => (
+              {expenseTransactions.map((item, i) => (
                 <tr key={i}>
                   <td>{item.category}</td>
-                  <td>{item.amount}</td>
+                  <td>{item.amount.toLocaleString("en-IN")}</td>
                   <td>
-                    {income > 0 ? ((item.amount / income) * 100).toFixed(1) : 0}%
+                    {totalIncome > 0 ? ((item.amount / totalIncome) * 100).toFixed(1) : 0}%
                   </td>
                 </tr>
               ))}
@@ -238,12 +122,10 @@ const GenerateReport = () => {
 
         <div className="category-highlights">
           <p>
-            🟥 <b>Maximum Expense:</b> {report.maxCategory.category} (₹
-            {report.maxCategory.amount})
+            🟥 <b>Maximum Expense:</b> {maxCategory.category} (₹{maxCategory.amount.toLocaleString("en-IN")})
           </p>
           <p>
-            🟩 <b>Minimum Expense:</b> {report.minCategory.category} (₹
-            {report.minCategory.amount})
+            🟩 <b>Minimum Expense:</b> {minCategory.category} (₹{minCategory.amount.toLocaleString("en-IN")})
           </p>
         </div>
       </div>
@@ -251,14 +133,10 @@ const GenerateReport = () => {
       {/* Suggestion Box */}
       <div className="suggestion-box">
         <h2>💡 Smart Suggestion</h2>
-        <p>{report.suggestions}</p>
+        <p>{suggestion}</p>
       </div>
     </div>
   );
 };
 
 export default GenerateReport;
-
-
-
-

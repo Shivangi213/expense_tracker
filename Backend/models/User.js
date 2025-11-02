@@ -1,34 +1,36 @@
 // models/User.js
 const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema({
   username: {
     type: String,
     required: true,
     unique: true,
-    trim: true,
     minlength: 3
   },
   email: {
     type: String,
     required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
+    unique: true
   },
   password: {
     type: String,
     required: true,
     minlength: 6
   },
-  role: { type: String, default: 'user' }
-});
+  // 👇 Yeh naya field add karein
+  role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user' // default = normal user
+  }
+}, { timestamps: true });
 
-// Hash password before saving
+// Password hashing (agar pehle se nahi hai)
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password')) return next();
-  this.password = await bcrypt.hash(this.password, 12);
+  this.password = await bcrypt.hash(this.password, 10);
   next();
 });
 

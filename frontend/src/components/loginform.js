@@ -3,47 +3,49 @@ import { useNavigate } from "react-router-dom";
 import "./Loginform.css";
 
 const Loginform = () => {
-   const navigate = useNavigate();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  if (email === "" || password === "") {
-    alert("Please fill in all fields");
-    return;
-  }
-
-  try {
-    const response = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, password }),
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      // ✅ Save token and user info (optional but recommended)
-      localStorage.setItem("authToken", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-
-      // ✅ Show success message (optional)
-      alert(data.message || "Login successful!");
-
-      // ✅ Redirect to home page or dashboard
-      navigate("/"); // 👈 redirects to home page
-      // OR use: navigate("/add-expense"); for dashboard
-    } else {
-      alert(data.message || "Login failed");
+    e.preventDefault();
+    if (email === "" || password === "") {
+      alert("Please fill in all fields");
+      return;
     }
-  } catch (error) {
-    console.error("Error:", error);
-    alert("Network error. Please try again.");
-  }
-};
+
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // ✅ Save token + user (with role)
+        localStorage.setItem("authToken", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+
+        alert("Login successful!");
+
+        // ✅ Redirect based on role
+        if (data.user.role === "admin") {
+          navigate("/admindashboard");
+        } else {
+          navigate("/dashboard"); // user dashboard
+        }
+      } else {
+        alert(data.message || "Login failed");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Network error. Please try again.");
+    }
+  };
 
   return (
     <div className="login-container">
@@ -78,7 +80,6 @@ const Loginform = () => {
         </p>
       </form>
     </div>
-      
   );
 };
 

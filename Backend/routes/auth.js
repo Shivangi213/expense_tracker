@@ -45,7 +45,7 @@ router.post('/register', async (req, res) => {
 });
 
 // ... rest of login route unchanged
-// Login
+// routes/auth.js — login route ke andar
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -56,13 +56,13 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-    // ✅ Send a message + token + user
     res.json({
       token,
       user: {
         id: user._id,
         email: user.email,
-        username: user.username
+        username: user.username,
+        role: user.role  // ✅ yeh line add karein
       }
     });
   } catch (err) {

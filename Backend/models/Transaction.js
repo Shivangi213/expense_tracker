@@ -1,6 +1,5 @@
 // models/Transaction.js
 const mongoose = require('mongoose');
-
 const transactionSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -24,12 +23,22 @@ const transactionSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    required: true // e.g., 'Food', 'Salary', 'Transport'
+    required: true
   },
   date: {
     type: Date,
     default: Date.now
+  },
+  // 👇 Soft delete field
+  deletedAt: {
+    type: Date,
+    default: null
   }
 }, { timestamps: true });
+
+// Optional: Add a virtual or method to check if deleted
+transactionSchema.virtual('isDeleted').get(function() {
+  return this.deletedAt !== null;
+});
 
 module.exports = mongoose.model('Transaction', transactionSchema);

@@ -1,259 +1,3 @@
-/*import React, { useState, useEffect } from "react";
-import "./AddExpense.css"
-import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  ResponsiveContainer,
-  Legend,
-} from "recharts";
-
-const AddExpense = () => {
-  const [income, setIncome] = useState("");
-  const [expense, setExpense] = useState("");
-  const [item, setItem] = useState("");
-  const [category, setCategory] = useState("");
-  const [date, setDate] = useState("");
-  const [expensesList, setExpensesList] = useState([]);
-
-  // Load data from localStorage
-  useEffect(() => {
-    const savedIncome = localStorage.getItem("income");
-    const savedExpenses = localStorage.getItem("expenses");
-
-    if (savedIncome) setIncome(savedIncome);
-    if (savedExpenses) setExpensesList(JSON.parse(savedExpenses));
-  }, []);
-
-  // Save data to localStorage whenever updated
-  useEffect(() => {
-    localStorage.setItem("income", income);
-    localStorage.setItem("expenses", JSON.stringify(expensesList));
-  }, [income, expensesList]);
-
-  const handleAddExpense = (e) => {
-    e.preventDefault();
-
-    if (!expense || !item || !category || !date) {
-      alert("Please fill all fields!");
-      return;
-    }
-
-    const newExpense = {
-      id: Date.now(),
-      item,
-      category,
-      expense: parseFloat(expense),
-      date,
-    };
-
-    setExpensesList([...expensesList, newExpense]);
-    setExpense("");
-    setItem("");
-    setCategory("");
-    setDate("");
-  };
-
-  const totalExpenses = expensesList.reduce(
-    (total, exp) => total + exp.expense,
-    0
-  );
-  const balance = income ? income - totalExpenses : 0;
-
-  const handleDelete = (id) => {
-    const updated = expensesList.filter((exp) => exp.id !== id);
-    setExpensesList(updated);
-  };
-
-  const handleReset = () => {
-    if (window.confirm("Are you sure you want to clear all data?")) {
-      setIncome("");
-      setExpensesList([]);
-      localStorage.clear();
-    }
-  };
-
-  // 🎨 Pie Chart Data (group by category)
-  const categoryData = expensesList.reduce((acc, exp) => {
-    const found = acc.find((c) => c.name === exp.category);
-    if (found) {
-      found.value += exp.expense;
-    } else {
-      acc.push({ name: exp.category, value: exp.expense });
-    }
-    return acc;
-  }, []);
-
-  const COLORS = ["#FF6B6B", "#FFD93D", "#6BCB77", "#4D96FF", "#C77DFF", "#FF8C00"];
-
-  return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6 text-center">
-        💰 Expense Tracker Dashboard
-      </h1>
-
-      {/* Income Section */
-      /*<div className="bg-white p-6 rounded-2xl shadow mb-8">
-        <h2 className="text-lg font-semibold text-gray-700 mb-2">
-          Total Income
-        </h2>
-        <input
-          type="number"
-          placeholder="Enter your total income"
-          value={income}
-          onChange={(e) => setIncome(e.target.value)}
-          className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
-      {/* Add Expense Form */
-      /*<form
-        onSubmit={handleAddExpense}
-        className="bg-white p-6 rounded-2xl shadow mb-8"
-      >
-        <h2 className="text-lg font-semibold text-gray-700 mb-4">
-          Add New Expense
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <input
-            type="text"
-            placeholder="Expense item"
-            value={item}
-            onChange={(e) => setItem(e.target.value)}
-            className="p-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-          />
-          <input
-            type="number"
-            placeholder="Amount"
-            value={expense}
-            onChange={(e) => setExpense(e.target.value)}
-            className="p-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-          />
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className="p-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">Select Category</option>
-            <option value="Food">🍕 Food</option>
-            <option value="Travel">✈️ Travel</option>
-            <option value="Bills">📄 Bills</option>
-            <option value="Shopping">🛍️ Shopping</option>
-            <option value="Health">💊 Health</option>
-            <option value="Other">🔹 Other</option>
-          </select>
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="p-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
-        >
-          Add Expense
-        </button>
-      </form>
-
-      {/* Summary Section */
-      /*<div className="bg-white p-6 rounded-2xl shadow mb-8">
-        <h2 className="text-lg font-semibold text-gray-700 mb-3">Summary</h2>
-        <p className="text-gray-600">💵 Total Income: ₹{income || 0}</p>
-        <p className="text-gray-600">💸 Total Expenses: ₹{totalExpenses}</p>
-        <p className="text-gray-800 font-bold">
-          🧾 Remaining Balance: ₹{balance}
-        </p>
-
-        <button
-          onClick={handleReset}
-          className="mt-4 bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition"
-        >
-          Reset All Data
-        </button>
-      </div>
-
-      {/* 📊 Pie Chart */
-      /*{categoryData.length > 0 && (
-        <div className="bg-white p-6 rounded-2xl shadow mb-8">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4">
-            Expense Breakdown by Category
-          </h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={categoryData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius={100}
-                label
-              >
-                {categoryData.map((entry, index) => (
-                  <Cell
-                    key={`cell-${index}`}
-                    fill={COLORS[index % COLORS.length]}
-                  />
-                ))}
-              </Pie>
-              <Tooltip />
-              <Legend />
-            </PieChart>
-          </ResponsiveContainer>
-        </div>
-      )}
-
-      {/* Expense Table */
-     /* <div className="bg-white p-6 rounded-2xl shadow">
-        <h2 className="text-lg font-semibold text-gray-700 mb-4">
-          Expense History
-        </h2>
-        {expensesList.length === 0 ? (
-          <p className="text-gray-500">No expenses added yet.</p>
-        ) : (
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b text-gray-500">
-                <th className="py-2">Item</th>
-                <th>Category</th>
-                <th>Amount</th>
-                <th>Date</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {expensesList.map((exp) => (
-                <tr key={exp.id} className="border-b hover:bg-gray-50">
-                  <td>{exp.item}</td>
-                  <td>{exp.category}</td>
-                  <td className="text-red-500">₹{exp.expense}</td>
-                  <td>{exp.date}</td>
-                  <td>
-                    <button
-                      onClick={() => handleDelete(exp.id)}
-                      className="text-red-600 hover:text-red-800"
-                    >
-                      ❌
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-    </div>
-  );
-};
-
-export default AddExpense;*/
-
-// AddExpense.js
 import React, { useState, useEffect } from "react";
 import {
   PieChart,
@@ -287,7 +31,11 @@ const AddExpense = () => {
         });
         if (res.ok) {
           const data = await res.json();
-          setTransactions(data);
+          const fixedData = data.map(t => ({
+            ...t,
+            amount: Number(t.amount)
+          }));
+          setTransactions(fixedData);
         } else {
           setError("Failed to load data");
         }
@@ -301,7 +49,6 @@ const AddExpense = () => {
     fetchTransactions();
   }, [token]);
 
-  // Separate income and expenses
   const incomeTransactions = transactions.filter(t => t.type === "income");
   const expenseTransactions = transactions.filter(t => t.type === "expense");
 
@@ -356,7 +103,11 @@ const AddExpense = () => {
       });
       if (res.ok) {
         const newTransaction = await res.json();
-        setTransactions((prev) => [...prev, newTransaction]);
+        const fixedTransaction = {
+          ...newTransaction,
+          amount: Number(newTransaction.amount)
+        };
+        setTransactions((prev) => [...prev, fixedTransaction]);
       } else {
         const err = await res.json();
         alert(err.message || "Failed to add transaction");
@@ -385,14 +136,12 @@ const AddExpense = () => {
 
   const handleReset = () => {
     if (window.confirm("⚠️ This will delete ALL your data permanently. Continue?")) {
-      // Optional: call a backend reset endpoint, or just clear frontend state
-      // For now, we'll just reload after logout
       localStorage.removeItem("authToken");
       window.location.href = "/login";
     }
   };
 
-  // Pie chart data (expenses only)
+  // Expense by category data
   const categoryTotals = expenseTransactions.reduce((acc, curr) => {
     acc[curr.category] = (acc[curr.category] || 0) + curr.amount;
     return acc;
@@ -440,32 +189,37 @@ const AddExpense = () => {
           </p>
         </div>
 
+        {/* New: Income vs Expenses Donut Chart */}
         <div className="chart-box">
-          <h4>Expense by Category</h4>
-          {pieData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={200}>
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={70}
-                  label
-                >
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(value) => [`₹${value.toLocaleString("en-IN")}`, ""]}/>
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <p>No expense data</p>
-          )}
+          <h4>Income vs Expenses</h4>
+          <ResponsiveContainer width="100%" height={200}>
+            <PieChart>
+              <Pie
+                data={[
+                  { name: 'Income', value: totalIncome },
+                  { name: 'Expenses', value: totalExpenses }
+                ]}
+                cx="50%"
+                cy="50%"
+                innerRadius={60}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+                label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+              >
+                <Cell fill="#4CAF50" /> {/* Green for income */}
+                <Cell fill="#f44336" /> {/* Red for expenses */}
+              </Pie>
+              <Tooltip formatter={(value) => [`₹${value.toLocaleString("en-IN")}`, ""]} />
+            </PieChart>
+          </ResponsiveContainer>
+          <p style={{ textAlign: 'center', marginTop: '8px', fontWeight: 'bold', color: balance >= 0 ? 'green' : 'red' }}>
+            Net Balance: ₹{balance.toLocaleString("en-IN")}
+          </p>
         </div>
+
+       
+        
       </div>
 
       {/* Bottom Section */}
