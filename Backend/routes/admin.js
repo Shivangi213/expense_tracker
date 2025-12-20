@@ -2,6 +2,7 @@
 const express = require('express');
 const User = require('../models/User');
 const Expense = require('../models/Expense');
+const Transaction = require('../models/Transaction');
 const router = express.Router();
 
 // GET dashboard stats
@@ -102,5 +103,96 @@ router.delete('/expenses/:id', async (req, res) => {
     res.status(500).json({ message: 'Error deleting expense' });
   }
 });
+
+
+
+// UPDATE user (admin)
+router.put('/users/:id', async (req, res) => {
+  try {
+    const { username, email, role } = req.body;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.params.id,
+      { username, email, role },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.json(updatedUser);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Failed to update user' });
+  }
+});
+
+
+// DELETE user (admin)
+router.delete('/users/:id', async (req, res) => {
+  try {
+    const userId = req.params.id;
+
+    const user = await User.findByIdAndDelete(userId);
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    // Delete user's transactions
+    await Transaction.deleteMany({ userId });
+
+    res.json({ message: 'User and related data deleted successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Failed to delete user' });
+  }
+});
+
+router.get('/users-with-expenses', async (req, res) => {
+  try {
+    const users = await User.find().select('username email role');
+
+    const result = await Promise.all(
+      users.map(async (user) => {
+        const transactions = await Transaction.find({
+          userId: user._id,
+          deletedAt: null
+        });
+
+        // ✅ IMPORTANT: income & expense calculate
+        const totalIncome = transactions
+          .filter(t => t.type?.toLowerCase() === 'income')
+          .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const totalExpense = transactions
+          .filter(t => t.type?.toLowerCase() === 'expense')
+          .reduce((sum, t) => sum + Number(t.amount), 0);
+
+        const remainingBalance =
+          totalIncome > 0 ? totalIncome - totalExpense : 0;
+
+        return {
+          _id: user._id,
+          username: user.username,
+          email: user.email,
+          role: user.role,
+          totalIncome,        // ✅ MUST
+          totalExpense,       // ✅ MUST
+          balance: remainingBalance,
+          expenses: transactions.filter(
+            t => t.type?.toLowerCase() === 'expense'
+          )
+        };
+      })
+    );
+
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Failed to fetch users with balance' });
+  }
+});
+
 
 module.exports = router;
