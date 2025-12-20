@@ -6,12 +6,9 @@ const Logout = () => {
   const[message, setMessage]=useState("");
 
   useEffect(() => {
-    // Clear stored login user
     localStorage.removeItem("userEmail");
 
-    setMessage("✅ Logout Successfully!");
-
-    // Redirect to Login Page after logout
+    setMessage("Logout Successfully!");
     const timer=setTimeout(()=>{
     navigate("/login");
   }, 1500);

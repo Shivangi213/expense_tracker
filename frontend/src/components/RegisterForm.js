@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './RegisterForm.css'; // Import the CSS
+import logo from "./logoss1.png";
 
 function RegisterForm() {
   const [formData, setFormData] = useState({
@@ -57,11 +58,18 @@ function RegisterForm() {
   return (
     <div className="register-wrapper">
       <form className="register-form" onSubmit={handleSubmit}>
+        <div className="logoimg">
+          <img
+           src={logo}
+           alt="Expense Tracker Logo"
+          />
+        </div>
+        <br/>
         <h2>Create Account</h2>
 
         {message && <p className="message">{message}</p>}
 
-        <label htmlFor="username">Username</label>
+        <label htmlFor="username">Username*</label>
         <input
           type="text"
           id="username"
@@ -71,7 +79,17 @@ function RegisterForm() {
           required
         />
 
-        <label htmlFor="email">Email</label>
+       {/* <label htmlFor="dob">Date of Birth*</label>
+        <input
+          type="date"
+          id="dob"
+          name="Date of Birth"
+          value={formData.username}
+          onChange={handleChange}
+          required
+        />*/}
+
+        <label htmlFor="email">Email*</label>
         <input
           type="email"
           id="email"
@@ -81,7 +99,7 @@ function RegisterForm() {
           required
         />
 
-        <label htmlFor="password">Password</label>
+        <label htmlFor="password">Password*</label>
         <input
           type="password"
           id="password"

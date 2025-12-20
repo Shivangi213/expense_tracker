@@ -1,20 +1,33 @@
 
 import React from "react";
 import "./AboutUs.css";
+import dash from "./dashss.png"
 
 const AboutUs = () => {
   return (
     <div className="about-container">
-      <h1 className="about-title">About Us</h1>
+      <h1 className="about-title">Your Finances at Glance!</h1>
 
       <div className="about-section">
-        <p>
+        {/*<p>
           Welcome to <span className="highlight">Smart Expense Tracker</span> —
           your personal finance companion. Our platform helps you track your
           income, monitor expenses, and make smart financial decisions with
           ease.
+        </p>*/}
+        <p>
+          Managing money shouldn't be complicated. Our Expense Tracker is designed to help individuals easily 
+          monitor their spending, understanding their financial habits, and make smarter financial decisions-
+          all in one simple and secure platform.
         </p>
         <br/>
+          <div className="dashss">
+            <img
+              src={dash}
+              alt="Expense Tracker Logo"
+            />
+          </div>
+
 
         <h2>🎯 Our Mission</h2>
         <p>

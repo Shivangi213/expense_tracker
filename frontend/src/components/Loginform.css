@@ -1,29 +1,17 @@
- .login-container{
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 25px;
-  background: linear-gradient(135deg, #e0f7fa, #fff);
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  font-family: "Poppins", sans-serif;
-  color: #333;
-}
-
-
-
-
-
-
-
-
-
-
 .login-container {
+  background:linear-gradient(135deg, #0a1a4f, #0f2a7a);
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
-  /*background: linear-gradient(135deg, #6a11cb, #2575fc);*/
+  
+}
+
+.login-heading{
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .login-form {
@@ -33,6 +21,13 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   width: 350px;
   text-align: center;
+}
+
+.logoloimg{
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .login-form h2 {
@@ -48,37 +43,46 @@
 .input-group label {
   display: block;
   margin-bottom: 5px;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 14px;
   color: #555;
 }
 
 .input-group input {
   width: 100%;
-  padding: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
   border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  background: #f7f9fc;
 }
 
 .input-group input:focus {
+  border-color: #1e5eff;
+  box-shadow: 0 0 0 3px rgba(30,94,255,0.15);
   outline: none;
-  border-color: #6a11cb;
+  outline: none;
 }
 
 .login-btn {
-  background: rgb(48, 101, 224);
+  width: 100%;
+  padding: 12px;
+  background:linear-gradient(135deg, #1e5eff, #4f8cff);
   color: white;
   border: none;
-  padding: 10px 0;
-  width: 100%;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background-color 0.3s ease;
+  height: 48px;
 }
 
 .login-btn:hover {
-  background: #2575fc;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(30,94,255,0.35);
 }
 
 .signup-text {

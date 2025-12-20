@@ -1,8 +1,21 @@
+body{
+  background: white;
+}
+.dashss img{
+  width: 500px;
+  display: flex;
+  justify-content: center;
+  margin-left: 150px;
+}
+
+
+
+
 .about-container {
   max-width: 900px;
   margin: 40px auto;
   padding: 25px;
-  background: linear-gradient(135deg, #e0f7fa, #fff);
+  background:white;
   border-radius: 20px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
   font-family: "Poppins", sans-serif;
@@ -21,7 +34,7 @@
   font-size: 1.5rem;
   margin-top: 25px;
   margin-bottom: 10px;
-  color: #3a86ff;
+  color: blue;
 }
 
 .about-section p {
@@ -37,22 +50,6 @@
   text-align: left;
 }
 
-/*.about-section ul li {
-  background: linear-gradient(135deg, #6c63ff, #3ab0ff);
-  color: black;
-  padding: 10px 15px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  font-weight: 500;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
-}*/
-
-
-/*.highlight {
-  font-weight: 700;
-  color: #6c63ff;
-}*/
 
 .thanks {
   text-align: center;

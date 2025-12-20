@@ -14,7 +14,7 @@
   letter-spacing: 1px;
 }
 
-/* Make all cards sit in one row (responsive) */
+
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -42,7 +42,7 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-/* Different gradient for each card */
+
 .card:nth-child(1) {
   background: linear-gradient(135deg, #74b9ff, #0984e3);
 }
@@ -56,7 +56,7 @@
   color: #2d3436;
 }
 
-/* Text styles */
+
 .card h2 {
   margin: 10px 0;
   font-size: 1.2rem;

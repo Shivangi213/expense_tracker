@@ -1,20 +1,7 @@
-/* Basic Reset */
+
  .register-wrapper{
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 25px;
-  background: linear-gradient(135deg, #e0f7fa, #fff);
-  border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-  font-family: "Poppins", sans-serif;
-  color: #333;
+  background:linear-gradient(135deg, #0a1a4f, #0f2a7a);
 }
-
-
-
-
-
-
 
 
 
@@ -25,9 +12,16 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f0f2f5;
+.logoimg{
+  
+  /*width: 100px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: transform 0.3s ease;*/
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .register-wrapper {
@@ -36,13 +30,17 @@ body {
   align-items: center;
   min-height: 100vh;
   padding: 20px;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+
 }
 
 .register-form {
-  background: #ffffff;
+  background: white;
   padding: 30px 40px;
   border-radius: 10px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 5px 20px rgba(26, 20, 20, 0.1);
   width: 100%;
   max-width: 400px;
 }
@@ -51,45 +49,52 @@ body {
   margin-bottom: 20px;
   color: #333;
   text-align: center;
+  font-size: 28 px;
+  font-weight: 700px;
 }
 
 .register-form label {
   display: block;
   margin-bottom: 5px;
   font-weight: 600;
+  font-size: 14px;
   color: #555;
 }
 
 .register-form input {
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px 14px;
   margin-bottom: 20px;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 10px;
   font-size: 15px;
   transition: border-color 0.3s;
+  background: #f7f9fc;
 }
 
 .register-form input:focus {
-  border-color: #007bff;
+  border-color: #1e5eff;
+  box-shadow: 0 0 0 3px rgba(30,94,255,0.15);
   outline: none;
 }
 
 .register-form button {
   width: 100%;
   padding: 12px;
-  background-color: #007bff;
+  background:linear-gradient(135deg, #1e5eff, #4f8cff);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 12px;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.3s ease;
+  height: 48px;
 }
 
 .register-form button:hover {
-  background-color: #0056b3;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(30,94,255,0.35);
 }
 
 .register-form .message {

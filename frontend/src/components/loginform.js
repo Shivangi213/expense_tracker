@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Loginform.css";
+import logolo from "./logolo.png";
 
 const Loginform = () => {
   const navigate = useNavigate();
@@ -26,13 +27,13 @@ const Loginform = () => {
       const data = await response.json();
 
       if (response.ok) {
-        // ✅ Save token + user (with role)
+        
         localStorage.setItem("authToken", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
         alert("Login successful!");
 
-        // ✅ Redirect based on role
+      
         if (data.user.role === "admin") {
           navigate("/admindashboard");
         } else {
@@ -48,11 +49,18 @@ const Loginform = () => {
   };
 
   return (
+     
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>
-        <h2>Login</h2>
+        <div className="logoloimg">
+          <img
+           src={logolo}
+           alt="Expense Tracker Logo"
+          />
+          </div>
+        
         <div className="input-group">
-          <label>Email</label>
+          <label>Email*</label>
           <input
             type="email"
             placeholder="Enter your email"
@@ -62,8 +70,10 @@ const Loginform = () => {
         </div>
 
         <div className="input-group">
-          <label>Password</label>
+          <label>Password*</label>
           <input
+           
+  
             type="password"
             placeholder="Enter your password"
             value={password}

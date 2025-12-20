@@ -35,11 +35,11 @@ const Navbar = () => {
   const handleLogout = () => {
     localStorage.removeItem("authToken");
     localStorage.removeItem("user");
-    window.dispatchEvent(new Event('authChange')); // 👈 notify
+    window.dispatchEvent(new Event('authChange')); 
     navigate("/login");
   };
 
-  // Guest
+  // first time visitor
   if (!user) {
     return (
       <div className="navbar">

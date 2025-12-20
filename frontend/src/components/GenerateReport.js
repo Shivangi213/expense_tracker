@@ -1,12 +1,10 @@
 // GenerateReport.js
 import React, { useState, useEffect } from "react";
 import "./GenerateReport.css";
-
 const GenerateReport = () => {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   const token = localStorage.getItem("authToken");
 
   useEffect(() => {
@@ -119,17 +117,7 @@ const GenerateReport = () => {
         ) : (
           <p>No expenses found. Please add transactions first.</p>
         )}
-
-        <div className="category-highlights">
-          <p>
-            🟥 <b>Maximum Expense:</b> {maxCategory.category} (₹{maxCategory.amount.toLocaleString("en-IN")})
-          </p>
-          <p>
-            🟩 <b>Minimum Expense:</b> {minCategory.category} (₹{minCategory.amount.toLocaleString("en-IN")})
-          </p>
-        </div>
       </div>
-
       {/* Suggestion Box */}
       <div className="suggestion-box">
         <h2>💡 Smart Suggestion</h2>
@@ -138,5 +126,4 @@ const GenerateReport = () => {
     </div>
   );
 };
-
 export default GenerateReport;

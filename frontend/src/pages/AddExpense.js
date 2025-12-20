@@ -21,7 +21,6 @@ const AddExpense = () => {
 
   const token = localStorage.getItem("authToken");
 
-  // Fetch user's transactions on mount
   useEffect(() => {
     const fetchTransactions = async () => {
       if (!token) return;
@@ -162,7 +161,7 @@ const AddExpense = () => {
       {/* Summary Section */}
       <div className="summary-section">
         <div className="summary-box income-box">
-          <h3>💵 Total Income</h3>
+          <h3>Total Income</h3>
           <form onSubmit={handleAddIncome} style={{ display: 'flex', gap: '8px' }}>
             <input
               type="number"
@@ -178,7 +177,7 @@ const AddExpense = () => {
         </div>
 
         <div className="summary-box expense-box">
-          <h3>💸 Total Expenses</h3>
+          <h3> Total Expenses</h3>
           <p>₹{totalExpenses.toLocaleString("en-IN")}</p>
         </div>
 
