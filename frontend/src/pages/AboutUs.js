@@ -2,6 +2,7 @@
 import React from "react";
 import "./AboutUs.css";
 import dash from "./dashss.png"
+import report from "./report.png"
 
 const AboutUs = () => {
   return (
@@ -9,12 +10,6 @@ const AboutUs = () => {
       <h1 className="about-title">Your Finances at Glance!</h1>
 
       <div className="about-section">
-        {/*<p>
-          Welcome to <span className="highlight">Smart Expense Tracker</span> —
-          your personal finance companion. Our platform helps you track your
-          income, monitor expenses, and make smart financial decisions with
-          ease.
-        </p>*/}
         <p>
           Managing money shouldn't be complicated. Our Expense Tracker is designed to help individuals easily 
           monitor their spending, understanding their financial habits, and make smarter financial decisions-
@@ -29,38 +24,46 @@ const AboutUs = () => {
           </div>
 
 
-        <h2>🎯 Our Mission</h2>
+        <h2>Traces Your Income</h2>
         <p>
           To empower individuals to manage their finances efficiently by
           providing a clean, intuitive, and insightful expense tracking
-          platform.
+          platform.Unlike spreadsheets or notebooks, our Expense Tracker organizes your data automatically, 
+          gives you quick insights, and helps you stay within your budget — all in a modern and friendly interface
         </p>
         <br/>
-        <h2>🚀 Key Features</h2>
+        <div className="report">
+            <img
+              src={report}
+              alt="Expense Tracker Logo"
+            />
+        </div>
+
+        {/*<h2>Key Features</h2>
         <ul>
-          <li>💰 Add and categorize expenses easily</li><br/>
-          <li>📊 View interactive charts and summaries</li><br/>
-          <li>🏷️ Track income and remaining balance</li><br/>
-          <li>🔒 Securely store your data locally or in the cloud</li><br/>
-          <li>📅 Analyze your spending trends over time</li>
+          <li>Add and categorize expenses easily</li><br/>
+          <li>View interactive charts and summaries</li><br/>
+          <li>Track income and remaining balance</li><br/>
+          <li>Securely store your data locally or in the cloud</li><br/>
+          <li>Analyze your spending trends over time</li>
         </ul>
         <br/>        
-        <h2>🌟 Why Choose Us</h2>
+        <h2>Why Choose Us</h2>
         <p>
           Unlike spreadsheets or notebooks, our Expense Tracker organizes your
           data automatically, gives you quick insights, and helps you stay
           within your budget — all in a modern and friendly interface.
         </p>
         <br/>
-        <h2>👨‍💻 Our Team</h2>
+        <h2>Our Team</h2>
         <ul>
           <li>Shivangi Karn & Riya Singh – Frontend Developer</li><br/>
           <li>Saurabh Jha– Backend Developer</li><br/>
           <li>Shreya – UI/UX Designer</li><br/>
           <li>Nidhi Singh – Database Manager</li>
-        </ul>
+        </ul>*/}
         <br/>
-        <h2>🌍 Our Vision</h2>
+        <h2>Our Vision</h2>
         <p>
           To make financial awareness simple, accessible, and empowering for
           everyone. Start tracking your finances today and build a better

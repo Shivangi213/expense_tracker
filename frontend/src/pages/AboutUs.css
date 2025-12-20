@@ -8,6 +8,13 @@ body{
   margin-left: 150px;
 }
 
+.report img{
+  width: 500px;
+  display: flex;
+  justify-content: center;
+  margin-left: 150px;
+}
+
 
 
 
@@ -27,14 +34,14 @@ body{
   font-size: 2.5rem;
   margin-bottom: 30px;
   font-weight: 700;
-  color: #1e3a8a;
+  color: black;
 }
 
 .about-section h2 {
   font-size: 1.5rem;
   margin-top: 25px;
   margin-bottom: 10px;
-  color: blue;
+  color: black;
 }
 
 .about-section p {

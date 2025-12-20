@@ -120,7 +120,7 @@ const GenerateReport = () => {
       </div>
       {/* Suggestion Box */}
       <div className="suggestion-box">
-        <h2>💡 Smart Suggestion</h2>
+        <h2>Smart Suggestion</h2>
         <p>{suggestion}</p>
       </div>
     </div>
