@@ -14,6 +14,7 @@ import Loginform from "./components/loginform.js"
 import AdminDashboard from "./components/AdminDashboard.js";
 import GenerateReport from "./components/GenerateReport.js";
 import Logout from "./components/Logout.js";
+import ForgotPassword from "./components/ForgotPassword.jsx";
 
 function App() {
   const router = createBrowserRouter([
@@ -51,6 +52,10 @@ function App() {
       path:"/logout",
       element:<><Navbar/><Logout/></>
     },
+    {
+      path:"/forgot-password",
+      element:<><Navbar/><ForgotPassword/></>
+    }
     
 
 
